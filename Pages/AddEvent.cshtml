@@ -1,0 +1,43 @@
+﻿@page
+@model EventosWeb.Pages.AddEventModel
+@{
+    ViewData["Title"] = "Cadastrar Evento";
+}
+
+<h1>Cadastrar Novo Evento</h1>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label asp-for="NovoEvento.Titulo" class="form-label">Título</label>
+        <input asp-for="NovoEvento.Titulo" class="form-control" />
+        <span asp-validation-for="NovoEvento.Titulo" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NovoEvento.Data" class="form-label">Data</label>
+        <input asp-for="NovoEvento.Data" type="datetime-local" class="form-control" />
+        <span asp-validation-for="NovoEvento.Data" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="NovoEvento.Local" class="form-label">Local</label>
+        <input asp-for="NovoEvento.Local" class="form-control" />
+        <span asp-validation-for="NovoEvento.Local" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Cadastrar Evento</button>
+    <a asp-page="Index" class="btn btn-secondary">Voltar</a>
+</form>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
